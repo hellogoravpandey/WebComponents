@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>61 Components</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #2d3748;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        .components-section {
+            text-align: center;
+            max-width: 1200px;
+            width: 100%;
+            position: relative;
+        }
+
+        .main-heading {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .utility-heading {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, 
+                #e91e63 0%,
+                #9c27b0 25%,
+                #673ab7 50%,
+                #2196f3 75%,
+                #00bcd4 90%,
+                #009688 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 48px;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background: linear-gradient(90deg, 
+                    #e91e63 0%,
+                    #9c27b0 25%,
+                    #673ab7 50%,
+                    #2196f3 75%,
+                    #00bcd4 90%,
+                    #009688 100%
+                );
+                -webkit-background-clip: text;
+                background-clip: text;
+            }
+            50% {
+                background: linear-gradient(90deg, 
+                    #009688 0%,
+                    #00bcd4 10%,
+                    #2196f3 25%,
+                    #673ab7 50%,
+                    #9c27b0 75%,
+                    #e91e63 100%
+                );
+                -webkit-background-clip: text;
+                background-clip: text;
+            }
+        }
+
+        .description {
+            font-size: 1.25rem;
+            color: #a0aec0;
+            margin-bottom: 64px;
+            line-height: 1.6;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: transparent;
+            color: #ffffff;
+            padding: 16px 40px;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: #2d3748;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Background decorative elements */
+        .bg-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-decoration::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(233, 30, 99, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(0, 188, 212, 0.1) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -30px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .main-heading,
+            .utility-heading,
+            .gradient-text {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-heading,
+            .utility-heading,
+            .gradient-text {
+                font-size: 2.8rem;
+            }
+            
+            .description {
+                font-size: 1.1rem;
+                margin-bottom: 48px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .components-section {
+                padding: 0 10px;
+            }
+            
+            .main-heading,
+            .utility-heading,
+            .gradient-text {
+                font-size: 2.2rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+            
+            .cta-button {
+                padding: 14px 32px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Animations */
+        .components-section {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .components-section > * {
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .components-section > *:nth-child(1) { animation-delay: 0.1s; }
+        .components-section > *:nth-child(2) { animation-delay: 0.2s; }
+        .components-section > *:nth-child(3) { animation-delay: 0.3s; }
+        .components-section > *:nth-child(4) { animation-delay: 0.4s; }
+        .components-section > *:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Subtle text shadow for better readability */
+        .main-heading,
+        .utility-heading {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .description {
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Interactive glow effect */
+        .gradient-text {
+            position: relative;
+        }
+
+        .gradient-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, 
+                #e91e63 0%,
+                #9c27b0 25%,
+                #673ab7 50%,
+                #2196f3 75%,
+                #00bcd4 90%,
+                #009688 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: blur(8px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration"></div>
+    
+    <section class="components-section">
+        <h1 class="main-heading">61 Components</h1>
+        <h2 class="utility-heading">500+ utility classes</h2>
+        <h3 class="gradient-text" data-text="endless possibilities">endless possibilities</h3>
+        <p class="description">
+            Mix and match daisyUI class names to create unique web pages.
+        </p>
+        <a href="#" class="cta-button" onclick="showAlert('See All Components clicked!')">See All Components</a>
+    </section>
+
+    <script>
+        function showAlert(message) {
+            alert(message);
+        }
+
+        // Add parallax effect on mouse move
+        document.addEventListener('mousemove', function(e) {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            const bgDecoration = document.querySelector('.bg-decoration::before');
+            
+            // Apply subtle parallax to text elements
+            const headings = document.querySelectorAll('.main-heading, .utility-heading, .gradient-text');
+            headings.forEach((heading, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                heading.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Reset transform on mouse leave
+        document.addEventListener('mouseleave', function() {
+            const headings = document.querySelectorAll('.main-heading, .utility-heading, .gradient-text');
+            headings.forEach(heading => {
+                heading.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // Add typing effect to gradient text
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typing effect after page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                const gradientText = document.querySelector('.gradient-text');
+                typeWriter(gradientText, 'endless possibilities', 80);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

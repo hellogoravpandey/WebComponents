@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Reviews</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        /* Basic Resets & Global Styles */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background-color: #1a023b; /* Dark purple/blue from the image */
+    color: #ffffff; /* White text */
+    line-height: 1.6;
+    display: flex; /* Use flexbox for overall centering */
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; /* Ensure it takes full viewport height */
+    padding: 20px; /* Add some padding around the edges */
+    box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+.reviews-header {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 800px; /* Limit header width */
+    padding: 0 20px; /* Add horizontal padding */
+}
+
+.reviews-header h1 {
+    font-size: 3em; /* Adjust as needed */
+    margin-bottom: 15px;
+    font-weight: 700; /* Bold */
+}
+
+.reviews-header .highlight {
+    color: #e09aff; /* Lighter purple/pink for "Real People" */
+}
+
+.reviews-header p {
+    font-size: 1.2em;
+    color: #d1c4e9; /* Slightly lighter white for subtitle */
+}
+
+/* Reviews Grid Container */
+.reviews-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+    gap: 25px; /* Space between cards */
+    max-width: 1200px; /* Max width of the grid */
+    width: 100%; /* Take full width up to max-width */
+}
+
+/* Individual Review Card */
+.review-card {
+    background-color: #2b0351; /* Slightly lighter shade for card background */
+    padding: 25px;
+    border-radius: 12px; /* Rounded corners */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    display: flex;
+    flex-direction: column;
+}
+
+.review-card .stars {
+    color: #ffd700; /* Gold color for stars */
+    font-size: 1.5em; /* Size of stars */
+    margin-bottom: 15px;
+    letter-spacing: 2px; /* Space out the stars a bit */
+}
+
+.review-card .review-title {
+    font-size: 1.4em;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 600; /* Semi-bold */
+}
+
+.review-card .review-text {
+    font-size: 1em;
+    color: #e0e0e0; /* Slightly off-white for review text */
+    flex-grow: 1; /* Allows text to take up available space, pushing meta to bottom */
+    margin-bottom: 15px;
+}
+
+.review-card .review-meta {
+    font-size: 0.85em;
+    color: #b0b0b0; /* Lighter grey for meta info */
+    margin-top: auto; /* Pushes meta to the bottom of the card */
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .reviews-header h1 {
+        font-size: 2.2em;
+    }
+
+    .reviews-header p {
+        font-size: 1em;
+    }
+
+    .reviews-grid-container {
+        grid-template-columns: 1fr; /* Stack cards on top of each other on small screens */
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+
+    .reviews-header h1 {
+        font-size: 1.8em;
+    }
+
+    .review-card {
+        padding: 20px;
+    }
+}
+    </style>
+    </head>
+    
+<body>
+    <header class="reviews-header">
+        <h1>Latest Reviews From <span class="highlight">Real People</span></h1>
+        <p>Simply our latest reviews, good and bad, pulled directly from the app store.</p>
+    </header>
+
+    <main class="reviews-grid-container">
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 class="review-title">Koala Moon</h3>
+            <p class="review-text">"Hi my name is Olivia I love koala Moon. It helps me sleep at night and I love all of the characters and"</p>
+            <p class="review-meta">United States - July 25, 2025</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 class="review-title">Love the app</h3>
+            <p class="review-text">"Love the app use it all the time"</p>
+            <p class="review-meta">United States - July 24, 2025</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 class="review-title">Sleep wave</h3>
+            <p class="review-text">"This is amazing to have! I have slept so much better! Thank you for this App."</p>
+            <p class="review-meta">United States - July 24, 2025</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 class="review-title">Huge Help</h3>
+            <p class="review-text">"Love the app. Helps me sleep so much better."</p>
+            <p class="review-meta">United States - July 22, 2025</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 class="review-title">Very good</h3>
+            <p class="review-text">"I have been using this app for about 2/3 years I believe and it has helped me sleep every night."</p>
+            <p class="review-meta">United States - July 20, 2025</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <h3 class="review-title">Meditation</h3>
+            <p class="review-text">"Absolutely amazing"</p>
+            <p class="review-meta">United Kingdom - July 19, 2025</p>
+        </div>
+    </main>
+</body>
+</html>
